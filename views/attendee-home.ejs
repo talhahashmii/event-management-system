@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> 
+    <title>Attendee Home</title> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container mt-5">
+    
+        <h1 class="text-center mb-4">Attendee Home Page</h1>
+        <h1 class="text-center mb-4">Welcome, <%= attendeeName %>!</h1>
+
+        <% if (message) { %>
+            <div class="alert alert-<%= message.type === 'success' ? 'success' : 'danger' %>" userRole="alert">
+                <%= message.content %>
+            </div>
+        <% } %>
+
+        <!-- Section for Published Events -->
+        <div>
+            <h2>Published Events</h2>
+            <ul class="list-group mb-5">
+                <!-- Loop over each event and display it -->
+                <% events.forEach(event => { %>
+                    <!-- List item for each event-->
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <!-- Display event title and date -->
+                        <div>
+                            <strong><%= event.eventTitle %></strong> - <%= event.date %>
+                        </div>
+                        <!-- Link to event details page -->
+                        <a href="/attendee/event/<%= event.eventId %>" class="btn btn-primary">Details</a>
+                    </li>
+                <% }); %>
+            </ul>
+        </div>
+
+        <!-- Hidden section for Event Details -->
+        <div id="event-details" class="border p-4 rounded d-none">
+            <h2>Event Details</h2>
+            <p>Select an event to see its details and book tickets here.</p>
+        </div>
+
+        <!-- Logout Button Form -->
+        <form action="/logout" method="post" class="mt-5">
+            <!-- Logout button with a red style -->
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</body>
+
+</html>

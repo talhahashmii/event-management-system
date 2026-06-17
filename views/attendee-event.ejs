@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendee Event Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Attendee Event Page</h1>
+        <% if (message) { %>
+            <div class="alert alert-<%= message.type === 'success' ? 'success' : 'danger' %>" userRole="alert">
+                <%= message.content %>
+            </div>
+        <% } %>
+        <!-- Displays the event details using server-side data -->
+        <div class="mt-4">
+            <h2><%= event.eventTitle %></h2>
+            <p><strong>Description:</strong> <%= event.desc %></p>
+            <p><strong>Date:</strong> <%= event.date %></p>
+            <p><strong>Price:</strong> $<%= event.eventPrice %></p>
+            <p><strong>Tickets Available:</strong> <%= event.availableTickets %></p>
+        </div>
+        <form action="/attendee/book/<%= event.eventId %>" method="post" class="mt-4">
+        <!-- Creates a form that submits a POST request to the booking route, with a dynamic event ID in the action URL -->
+
+            <div class="mb-3">
+            <!-- Creates a Bootstrap form -->
+                <label for="tickets" class="form-label">Number of Tickets:</label>
+                <!-- Labels the input field with the text "Number of Tickets" -->
+                <input type="number" id="tickets" name="tickets" min="1" max="<%= event.availableTickets %>" class="form-control" required>
+                <!-- Creates a number input field for selecting tickets, with a minimum of 1 and a maximum equal to the available tickets -->
+            </div>
+            <button type="submit" class="btn btn-primary">Book Tickets</button>
+            <!-- Creates a Bootstrap primary button to submit the form -->
+        </form>
+        <a href="/attendee/home" class="btn btn-secondary mt-4">Back to Home</a>
+        <!-- Creates a secondary button that links back to the attendee home page -->
+    </div>
+</body>
+</html>
+

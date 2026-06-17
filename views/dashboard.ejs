@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"> 
+
+<head>
+    <meta charset="UTF-8">
+    <title>Organizer Home Page</title> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+
+<body>
+    <!-- Main container for the page with margin-top -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Organizer Home Page</h1>
+
+        <!-- Conditionally display a message alert if there is a message -->
+        <% if (message) { %>
+            <div class="alert alert-<%= message.type === 'success' ? 'success' : 'danger' %>" userRole="alert">
+                <%= message.content %>
+            </div>
+        <% } %>
+
+        <!-- Buttons for Site Settings and Logout, displayed side by side -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a href="/organizer/settings" class="btn btn-secondary">Site Settings</a>
+            <!-- Logout Button -->
+            <form action="/logout" method="post" class="mt-4">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        </div>
+
+        <!-- Site settings information, displayed in a bordered box with padding -->
+        <div class="border p-4 rounded mb-4 bg-light text-center">
+            <h2><%= siteSettings.siteTitle %></h2>
+            <p><%= siteSettings.siteDesc %></p>
+        </div>
+
+        <div class="row">
+            <!-- Create Draft Event Button -->
+            <div class="p-4 rounded bg-light text-center">
+                <form action="/organizer/event/create-draft" method="post">
+                    <button type="submit" class="btn btn-primary">Create Draft Event</button>
+                </form>
+            </div>
+
+            <!-- Column for other content -->
+            <div class="col-md-8">
+                <!-- Heading for Draft Events -->
+                <h2>Draft Events</h2>
+                <!-- List of draft events -->
+                <ul class="list-group mb-4">
+                    <% draftedEvents.forEach(event => { %>
+                        <!-- List item for each draft event -->
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong><%= event.eventTitle %></strong> - <%= event.date %> <!-- Display event title and date -->
+                            </div>
+                            <div>
+                                <!-- Edit button that opens the edit form modal -->
+                                <a href="/organizer/event/<%= event.eventId %>/edit" class="btn btn-secondary">Edit</a>
+                                <!--delete the event -->
+                                <form action="/organizer/event/<%= event.eventId %>/delete" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+
+                                <!-- publish the event -->
+                                <form action="/organizer/event/<%= event.eventId %>/publish" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-success">Publish</button>
+                                </form>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+
+                <h2>Published Events</h2>
+                <!-- List of published events -->
+                <ul class="list-group mb-4">
+                    <% liveEvents.forEach(event => { %>
+                        <!-- List item for each live event -->
+                        <li class="list-group-item justify-content-between align-items-center">
+                            <div>
+                                <strong><%= event.eventTitle %></strong> - <%= event.date %> <!-- Display event title and date -->
+                            </div>
+                            <div>
+                                <!-- Display event details such as title, description, price, and available tickets -->
+                                <p><strong>Title:</strong> <%= event.eventTitle %></p>
+                                <p><strong>Description:</strong> <%= event.desc %></p>
+                                <p><strong>Date:</strong> <%= event.date %></p>
+                                <p><strong>Price:</strong> $<%= event.eventPrice %></p>
+                                <p><strong>Tickets Available:</strong> <%= event.availableTickets %></p>
+                            </div>
+                            <div>
+                                <!--delete the event -->
+                                <form action="/organizer/event/<%= event.eventId %>/delete" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    <% }); %>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+PRAGMA foreign_keys=ON;
+
+BEGIN TRANSACTION;
+
+-- Users Table
+CREATE TABLE IF NOT EXISTS users (
+    userId INTEGER PRIMARY KEY AUTOINCREMENT,
+    uName TEXT NOT NULL UNIQUE,
+    userEmail TEXT NOT NULL UNIQUE,
+    userPassword TEXT NOT NULL,
+    userRole TEXT NOT NULL
+);
+
+-- Events Table
+CREATE TABLE IF NOT EXISTS events (
+    eventId INTEGER PRIMARY KEY AUTOINCREMENT,
+    eventTitle TEXT NOT NULL,
+    desc TEXT NOT NULL,
+    date TEXT NOT NULL,
+    eventPrice REAL NOT NULL,
+    availableTickets INTEGER NOT NULL,
+    status TEXT DEFAULT 'draft',
+    created TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated TEXT DEFAULT CURRENT_TIMESTAMP,
+    creator INTEGER NOT NULL
+);
+
+
+-- Bookings Table
+CREATE TABLE IF NOT EXISTS bookings (
+    bookId INTEGER PRIMARY KEY AUTOINCREMENT,
+    eventId INTEGER NOT NULL,
+    userId INTEGER NOT NULL,
+    tickets INTEGER NOT NULL,
+    created TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (eventId) REFERENCES events(eventId),
+    FOREIGN KEY (userId) REFERENCES users(userId)
+);
+
+
+
+CREATE TABLE IF NOT EXISTS site_settings (
+    siteSettingId INTEGER PRIMARY KEY AUTOINCREMENT,
+    orgId INTEGER NOT NULL,
+    siteTitle TEXT NOT NULL,
+    siteDesc TEXT NOT NULL,
+    FOREIGN KEY (orgId) REFERENCES users(userId) ON DELETE CASCADE
+);
+
+
+COMMIT;

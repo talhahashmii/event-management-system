@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Manager - Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Event Manager</h1>
+        <h2 class="text-center mb-4">Register</h2>
+        <% if (message) { %>
+            <div class="alert alert-<%= message.type === 'success' ? 'success' : 'danger' %>" userRole="alert">
+                <!-- Displays an alert message -->
+                <%= message.content %>
+            </div>
+        <% } %>
+
+        <form action="/add-user" method="post" class="mx-auto" style="max-width: 400px;">
+            <!-- Creates a form that sends a POST request to the '/add-user' route -->
+            <div class="mb-3">
+                <label for="uName" class="form-label">Username</label>
+                <!-- Label for the username input field -->
+                <input type="text" id="uName" name="uName" class="form-control" required>
+                <!-- Text input field for the username with Bootstrap styling, marked as required -->
+            </div>
+            <div class="mb-3">
+                <label for="userEmail" class="form-label">Email</label>
+                <!-- Label for the email input field -->
+                <input type="email" id="userEmail" name="userEmail" class="form-control" required>
+                <!-- Email input field -->
+            </div>
+            <div class="mb-3">
+                <label for="userPassword" class="form-label">Password</label>
+                <!-- Label for the password input field -->
+                <input type="userPassword" id="userPassword" name="userPassword" class="form-control" required>
+                <!-- Password input field with -->
+            </div>
+
+            <div class="mb-3">
+                <label for="userRole" class="form-label">Role</label>
+                <!-- Label for the role selection dropdown -->
+                <select id="userRole" name="userRole" class="form-select" required>
+                    <!-- Dropdown menu for selecting the user role-->
+                    <option value="attendee">Attendee</option>
+                    <!-- Option for selecting the 'Attendee' role -->
+                    <option value="organizer">Organizer</option>
+                    <!-- Option for selecting the 'Organizer' role -->
+                </select>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Register</button>
+                <!-- submit button -->
+            </div>
+        </form>
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-outline-secondary btn-sm">Back to Login</a>
+            <!-- button linking to the login page -->
+        </div>
+    </div>
+</body>
+</html>
+
